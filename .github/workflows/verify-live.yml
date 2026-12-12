@@ -33,9 +33,9 @@ jobs:
           apt-get update
           apt-get install -y curl ca-certificates
           install -d /etc/apt/keyrings
-          curl -fsSL https://mas-bandwidth.github.io/apt/mas-bandwidth-apt.asc \
+          curl -fsSL https://gafferongames.github.io/apt/mas-bandwidth-apt.asc \
               -o /etc/apt/keyrings/mas-bandwidth-apt.asc
-          echo "deb [signed-by=/etc/apt/keyrings/mas-bandwidth-apt.asc] https://mas-bandwidth.github.io/apt $(. /etc/os-release && echo $VERSION_CODENAME) main" \
+          echo "deb [signed-by=/etc/apt/keyrings/mas-bandwidth-apt.asc] https://gafferongames.github.io/apt $(. /etc/os-release && echo $VERSION_CODENAME) main" \
               > /etc/apt/sources.list.d/mas-bandwidth.list
           apt-get update
           apt-get install -y yojimbo

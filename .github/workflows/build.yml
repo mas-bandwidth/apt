@@ -126,7 +126,7 @@ jobs:
 
   publish:
     # PR builds validate the packages but never publish.
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [build, autopkgtest-schema]
     runs-on: ubuntu-latest
     permissions:

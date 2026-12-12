@@ -18,9 +18,9 @@ One-time repository setup:
 
 ```sh
 sudo install -d /etc/apt/keyrings
-sudo curl -fsSL https://mas-bandwidth.github.io/apt/mas-bandwidth-apt.asc \
+sudo curl -fsSL https://gafferongames.github.io/apt/mas-bandwidth-apt.asc \
     -o /etc/apt/keyrings/mas-bandwidth-apt.asc
-echo "deb [signed-by=/etc/apt/keyrings/mas-bandwidth-apt.asc] https://mas-bandwidth.github.io/apt $(. /etc/os-release && echo $VERSION_CODENAME) main" \
+echo "deb [signed-by=/etc/apt/keyrings/mas-bandwidth-apt.asc] https://gafferongames.github.io/apt $(. /etc/os-release && echo $VERSION_CODENAME) main" \
     | sudo tee /etc/apt/sources.list.d/mas-bandwidth.list
 sudo apt update
 ```
@@ -88,14 +88,14 @@ self-contained and needs no dependencies.
    ```sh
    cd ~/apt
    git add -A && git commit -m "apt repository packaging and CI"
-   gh repo create mas-bandwidth/apt --public --source . --push
+   gh repo create gafferongames/apt --public --source . --push
    ```
 
 2. Generate the signing key and store it (full instructions printed by the script):
 
    ```sh
    ./scripts/generate-signing-key.sh
-   gh secret set APT_SIGNING_KEY --repo mas-bandwidth/apt < apt-signing-key.secret.asc
+   gh secret set APT_SIGNING_KEY --repo gafferongames/apt < apt-signing-key.secret.asc
    git add keys/mas-bandwidth-apt.asc && git commit -m "Add repository public signing key" && git push
    ```
 
@@ -109,10 +109,10 @@ self-contained and needs no dependencies.
 
 4. Run the **build** workflow (Actions tab → build → Run workflow). When it
    finishes, the repository is live at
-   `https://mas-bandwidth.github.io/apt`.
+   `https://gafferongames.github.io/apt`.
 
 Optional: serve from `apt.mas-bandwidth.com` by adding a CNAME in Pages
-settings and a DNS CNAME record to `mas-bandwidth.github.io`, then set
+settings and a DNS CNAME record to `gafferongames.github.io`, then set
 `BASE_URL` in the publish step accordingly.
 
 ## Releasing updates

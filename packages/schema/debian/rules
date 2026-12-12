@@ -18,7 +18,7 @@ export CGO_ENABLED = 0
 # -X stamps the version the binary reports (the Makefile stamps from git
 # describe; a release tarball has no .git, so stamp the packaged version).
 # -s -w: no debug info in a stripped-for-distribution static binary.
-LDFLAGS = -s -w -X github.com/mas-bandwidth/schema/v2/internal/version.version=v$(DEB_VERSION_UPSTREAM)
+LDFLAGS = -s -w -X github.com/mas-bandwidth/schema/v3/internal/version.version=v$(DEB_VERSION_UPSTREAM)
 
 %:
 	dh $@

@@ -12,7 +12,7 @@ set -euo pipefail
 IN="${1:?usage: make-apt-repo.sh <incoming-dir> <site-dir>}"
 SITE="${2:?usage: make-apt-repo.sh <incoming-dir> <site-dir>}"
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BASE_URL="${BASE_URL:-https://mas-bandwidth.github.io/apt}"
+BASE_URL="${BASE_URL:-https://gafferongames.github.io/apt}"
 
 KEYID="${KEYID:-$(gpg --list-secret-keys --with-colons | awk -F: '/^sec/ {print $5; exit}')}"
 [ -n "$KEYID" ] || { echo "error: no gpg secret key available for signing" >&2; exit 1; }
