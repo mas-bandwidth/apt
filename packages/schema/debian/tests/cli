@@ -7,7 +7,13 @@
 set -e
 cd "$AUTOPKGTEST_TMP"
 
-schema version
+installed=$(dpkg-query -W -f='${Version}' schema)
+reported=$(schema version)
+echo "$reported"
+case "$reported " in
+    "schema v${installed%%-*} "*) ;;
+    *) echo "schema version disagrees with $installed" >&2; exit 1 ;;
+esac
 
 mkdir -p example
 cat > example/example.schema <<'SRC'
